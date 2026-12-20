@@ -293,7 +293,7 @@
         alt: "Interior TuangCerita dengan dinding beton, rak baja hitam, meja kayu panjang, dan lampu kerja hangat",
         caption: "Meja kerja bersama dengan stopkontak terpasang rapi di sepanjang sisi tengah.",
         theme: "long-table",
-        photoSrc: "assets/img/hero-cafe.jpg"
+        photoSrc: "assets/img/hero-cafe.webp"
       },
       {
         id: "bar-kopi",
@@ -302,7 +302,7 @@
         alt: "Barista menyeduh kopi manual di meja bar beton dengan mesin espresso dan lampu gantung kuning",
         caption: "Area racik espresso dan seduh manual dengan pencahayaan hangat terfokus.",
         theme: "coffee-bar",
-        photoSrc: "assets/img/coffee-bar.jpg"
+        photoSrc: "assets/img/coffee-bar.webp"
       },
       {
         id: "sudut-tenang",
@@ -311,7 +311,7 @@
         alt: "Sudut kafe malam hari dengan lampu gantung hangat, laptop, headphone, dan colokan di bawah meja",
         caption: "Pilihan meja untuk panggilan video atau kerja malam tanpa distraksi.",
         theme: "quiet-corner",
-        photoSrc: "assets/img/night-workspace.jpg"
+        photoSrc: "assets/img/night-workspace.webp"
       },
       {
         id: "manual-brew",
@@ -320,7 +320,7 @@
         alt: "Teko leher angsa hitam menuang air panas ke dripper V60 keramik di atas server kaca",
         caption: "Penyeduhan perlahan menggunakan biji Aceh Gayo dan Flores Bajawa.",
         theme: "pour-over",
-        photoSrc: "assets/img/manual-brew.jpg"
+        photoSrc: "assets/img/manual-brew.webp"
       },
       {
         id: "sesi-malam",
@@ -329,7 +329,7 @@
         alt: "Segelas es kopi susu gula aren berlapis di atas meja baja gelap dengan pencahayaan samping hangat",
         caption: "Espresso double shot Toraja berpadu susu segar dan gula aren cair buatan sendiri.",
         theme: "night-shift",
-        photoSrc: "assets/img/kopi-susu.jpg"
+        photoSrc: "assets/img/kopi-susu.webp"
       },
       {
         id: "menu-andalan",
@@ -338,7 +338,7 @@
         alt: "Croissant butter hangat di piring keramik gelap bersama secangkir cappuccino di atas nampan baja",
         caption: "Pasangan pagi favorit dari promo Paket Fokus Pagi kami.",
         theme: "signature-cup",
-        photoSrc: "assets/img/croissant-plate.jpg"
+        photoSrc: "assets/img/croissant-plate.webp"
       }
     ],
 

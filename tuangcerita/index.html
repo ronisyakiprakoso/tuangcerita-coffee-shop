@@ -15,8 +15,16 @@
       property="og:description"
       content="Ruang kerja tenang dengan kopi lokal, stopkontak di setiap meja, dan pencahayaan hangat sepanjang malam di Jalan Villa Mutiara Pluit."
     />
+    <link rel="canonical" href="https://tuangcerita.example/index.html" />
+    <meta property="og:url" content="https://tuangcerita.example/index.html" />
+    <meta property="og:image" content="assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="assets/img/og-image.jpg" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="icon" href="assets/favicon.ico" sizes="32x32" />
+    <link rel="preload" as="image" type="image/webp" href="assets/img/hero-cafe.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -85,7 +93,13 @@
             <div class="hero__media">
               <img
                 class="hero__img"
-                src="assets/img/hero-cafe.jpg"
+                src="assets/img/hero-cafe.webp"
+                srcset="assets/img/hero-cafe-card.webp 760w, assets/img/hero-cafe.webp 1200w"
+                sizes="(min-width: 960px) 540px, 100vw"
+                width="1200"
+                height="670"
+                fetchpriority="high"
+                decoding="sync"
                 alt="Interior TuangCerita dengan dinding beton, rak baja hitam, meja kayu panjang, dan lampu kerja hangat"
               />
             </div>
@@ -117,9 +131,14 @@
           <div class="story-split">
             <div class="media-frame">
               <img
-                src="assets/img/coffee-bar.jpg"
+                src="assets/img/coffee-bar-card.webp"
+                srcset="assets/img/coffee-bar-card.webp 760w, assets/img/coffee-bar.webp 1100w"
+                sizes="(min-width: 900px) 540px, 100vw"
+                width="760"
+                height="567"
                 alt="Barista TuangCerita menuang air panas untuk seduh manual di meja bar beton"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div class="story-split__body">

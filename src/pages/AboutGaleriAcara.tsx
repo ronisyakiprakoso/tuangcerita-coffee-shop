@@ -24,7 +24,13 @@ export function TentangPage() {
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
             <img
-              src={PHOTOS.manualBrew}
+              src={PHOTOS.manualBrewCard}
+              srcSet={`${PHOTOS.manualBrewCard} 760w, ${PHOTOS.manualBrew} 1100w`}
+              sizes="(min-width: 1024px) 540px, 100vw"
+              width={760}
+              height={567}
+              loading="lazy"
+              decoding="async"
               alt="Teko leher angsa menuang air panas ke dripper V60 di meja beton"
               className="w-full aspect-[4/3] object-cover border rounded-sm"
               style={{ borderColor: 'var(--tc-border)' }}
@@ -184,7 +190,11 @@ export function GaleriPage() {
               >
                 <div className="w-full aspect-[4/3] overflow-hidden">
                   <img
-                    src={item.src}
+                    src={item.cardSrc}
+                    width={760}
+                    height={567}
+                    loading="lazy"
+                    decoding="async"
                     alt={item.alt}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />

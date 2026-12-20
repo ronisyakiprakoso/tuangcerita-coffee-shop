@@ -88,7 +88,11 @@ export function ReservasiPage() {
               </li>
             </ul>
             <img
-              src={PHOTOS.nightWorkspace}
+              src={PHOTOS.nightWorkspaceCard}
+              width={760}
+              height={567}
+              loading="lazy"
+              decoding="async"
               alt="Sudut meja kerja TuangCerita dengan lampu gantung hangat dan stopkontak"
               className="w-full aspect-[4/3] object-cover border rounded-sm"
               style={{ borderColor: 'var(--tc-border)' }}

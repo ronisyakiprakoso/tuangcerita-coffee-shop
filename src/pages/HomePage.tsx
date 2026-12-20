@@ -92,6 +92,12 @@ export function HomePage({ onNavigate, onAddToCart }: HomePageProps) {
               >
                 <img
                   src={PHOTOS.heroCafe}
+                  srcSet={`${PHOTOS.heroCafeCard} 760w, ${PHOTOS.heroCafe} 1200w`}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  width={1200}
+                  height={670}
+                  fetchPriority="high"
+                  decoding="sync"
                   alt="Interior TuangCerita dengan dinding beton, rak baja hitam, meja kayu panjang, dan lampu kerja hangat"
                   className="w-full h-full object-cover aspect-[16/11] lg:aspect-auto"
                 />
@@ -232,7 +238,13 @@ export function HomePage({ onNavigate, onAddToCart }: HomePageProps) {
                 style={{ borderColor: 'var(--tc-border)' }}
               >
                 <img
-                  src={PHOTOS.coffeeBar}
+                  src={PHOTOS.coffeeBarCard}
+                  srcSet={`${PHOTOS.coffeeBarCard} 760w, ${PHOTOS.coffeeBar} 1100w`}
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  width={760}
+                  height={567}
+                  loading="lazy"
+                  decoding="async"
                   alt="Barista TuangCerita menuang air panas untuk seduh manual di meja bar beton"
                   className="w-full aspect-[4/3] object-cover"
                 />
@@ -289,6 +301,10 @@ export function HomePage({ onNavigate, onAddToCart }: HomePageProps) {
               >
                 <img
                   src={promo.image}
+                  width={760}
+                  height={567}
+                  loading="lazy"
+                  decoding="async"
                   alt={promo.imageAlt}
                   className="w-full aspect-[4/3] object-cover border-b"
                   style={{ borderColor: 'var(--tc-border)' }}

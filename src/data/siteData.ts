@@ -1,3 +1,16 @@
+import heroCafeImg from '../assets/optimized/hero-cafe.webp';
+import heroCafeCardImg from '../assets/optimized/hero-cafe-card.webp';
+import coffeeBarImg from '../assets/optimized/coffee-bar.webp';
+import coffeeBarCardImg from '../assets/optimized/coffee-bar-card.webp';
+import kopiSusuImg from '../assets/optimized/kopi-susu.webp';
+import kopiSusuCardImg from '../assets/optimized/kopi-susu-card.webp';
+import manualBrewImg from '../assets/optimized/manual-brew.webp';
+import manualBrewCardImg from '../assets/optimized/manual-brew-card.webp';
+import nightWorkspaceImg from '../assets/optimized/night-workspace.webp';
+import nightWorkspaceCardImg from '../assets/optimized/night-workspace-card.webp';
+import croissantPlateImg from '../assets/optimized/croissant-plate.webp';
+import croissantPlateCardImg from '../assets/optimized/croissant-plate-card.webp';
+
 export type PageId =
   | 'index'
   | 'menu'
@@ -21,12 +34,18 @@ export interface MenuItem {
 }
 
 export const PHOTOS = {
-  heroCafe: '/src/assets/images/hero_cafe_interior_1797779381937.jpg',
-  coffeeBar: '/src/assets/images/coffee_bar_espresso_1797779380806.jpg',
-  kopiSusu: '/src/assets/images/signature_kopi_susu_1797779383430.jpg',
-  manualBrew: '/src/assets/images/manual_brew_pourover_1797779385127.jpg',
-  nightWorkspace: '/src/assets/images/night_workspace_lounge_1797779385381.jpg',
-  croissantPlate: '/src/assets/images/croissant_pastry_plate_1797779385824.jpg',
+  heroCafe: heroCafeImg,
+  heroCafeCard: heroCafeCardImg,
+  coffeeBar: coffeeBarImg,
+  coffeeBarCard: coffeeBarCardImg,
+  kopiSusu: kopiSusuImg,
+  kopiSusuCard: kopiSusuCardImg,
+  manualBrew: manualBrewImg,
+  manualBrewCard: manualBrewCardImg,
+  nightWorkspace: nightWorkspaceImg,
+  nightWorkspaceCard: nightWorkspaceCardImg,
+  croissantPlate: croissantPlateImg,
+  croissantPlateCard: croissantPlateCardImg,
 };
 
 export const SITE_CONFIG = {
@@ -117,7 +136,7 @@ export const SITE_CONFIG = {
       summary:
         'Satu Kopi Susu TuangCerita atau Americano Toraja ditambah Croissant Butter hangat.',
       note: 'Berlaku makan di tempat dan bawa pulang.',
-      image: PHOTOS.croissantPlate,
+      image: PHOTOS.croissantPlateCard,
       imageAlt: 'Croissant butter hangat di atas piring gelap dan secangkir cappuccino',
     },
     {
@@ -128,7 +147,7 @@ export const SITE_CONFIG = {
       summary:
         'Potongan untuk minuman Manual Brew dan camilan hangat bagi pengunjung yang bekerja malam.',
       note: 'Tunjukkan laptop atau kartu mahasiswa saat memesan di kasir.',
-      image: PHOTOS.nightWorkspace,
+      image: PHOTOS.nightWorkspaceCard,
       imageAlt: 'Sudut kerja malam hari dengan lampu gantung hangat di atas meja kayu',
     },
     {
@@ -139,7 +158,7 @@ export const SITE_CONFIG = {
       summary:
         'Beli dua pilihan Matcha Latte Uji, Cokelat Hitam Garut, atau Teh Tarik Rempah lebih hemat.',
       note: 'Cocok untuk kerja kelompok atau jeda tanpa kafein.',
-      image: PHOTOS.kopiSusu,
+      image: PHOTOS.kopiSusuCard,
       imageAlt: 'Minuman dingin berlapis di atas meja baja gelap',
     },
   ],
@@ -292,6 +311,7 @@ export const SITE_CONFIG = {
       category: 'Interior',
       alt: 'Interior TuangCerita dengan dinding beton, rak baja hitam, meja kayu panjang, dan lampu kerja hangat',
       caption: 'Meja kerja bersama dengan stopkontak terpasang rapi di sepanjang sisi tengah.',
+      cardSrc: PHOTOS.heroCafeCard,
       src: PHOTOS.heroCafe,
     },
     {
@@ -300,6 +320,7 @@ export const SITE_CONFIG = {
       category: 'Bar',
       alt: 'Barista menyeduh kopi manual di meja bar beton dengan mesin espresso dan lampu gantung kuning',
       caption: 'Area racik espresso dan seduh manual dengan pencahayaan hangat terfokus.',
+      cardSrc: PHOTOS.coffeeBarCard,
       src: PHOTOS.coffeeBar,
     },
     {
@@ -308,6 +329,7 @@ export const SITE_CONFIG = {
       category: 'Suasana',
       alt: 'Sudut kafe malam hari dengan lampu gantung hangat, laptop, headphone, dan colokan di bawah meja',
       caption: 'Pilihan meja untuk panggilan video atau kerja malam tanpa distraksi.',
+      cardSrc: PHOTOS.nightWorkspaceCard,
       src: PHOTOS.nightWorkspace,
     },
     {
@@ -316,6 +338,7 @@ export const SITE_CONFIG = {
       category: 'Kopi',
       alt: 'Teko leher angsa hitam menuang air panas ke dripper V60 keramik di atas server kaca',
       caption: 'Penyeduhan perlahan menggunakan biji Aceh Gayo dan Flores Bajawa.',
+      cardSrc: PHOTOS.manualBrewCard,
       src: PHOTOS.manualBrew,
     },
     {
@@ -324,6 +347,7 @@ export const SITE_CONFIG = {
       category: 'Menu',
       alt: 'Segelas es kopi susu gula aren berlapis di atas meja baja gelap dengan pencahayaan samping hangat',
       caption: 'Espresso double shot Toraja berpadu susu segar dan gula aren cair buatan sendiri.',
+      cardSrc: PHOTOS.kopiSusuCard,
       src: PHOTOS.kopiSusu,
     },
     {
@@ -332,6 +356,7 @@ export const SITE_CONFIG = {
       category: 'Menu',
       alt: 'Croissant butter hangat di piring keramik gelap bersama secangkir cappuccino di atas nampan baja',
       caption: 'Pasangan pagi favorit dari promo Paket Fokus Pagi kami.',
+      cardSrc: PHOTOS.croissantPlateCard,
       src: PHOTOS.croissantPlate,
     },
   ],
