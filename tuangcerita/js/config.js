@@ -27,6 +27,14 @@
       email: "Ronisprakoso@gmail.com"
     },
 
+    payment: {
+      qrisImage: "assets/img/qris-tuangcerita.png",
+      merchantName: "RONI SYAKI PRAKOSO",
+      nmid: "ID1026669163044",
+      provider: "GoPay Merchant (QRIS / GPN)",
+      accepted: "GoPay, BCA, Mandiri, BNI, BRI, dan bank/e-wallet berlogo QRIS"
+    },
+
     location: {
       street: "Jalan Villa Mutiara Pluit",
       city: "Tangerang Kota",

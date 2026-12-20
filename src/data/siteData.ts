@@ -43,6 +43,13 @@ export const SITE_CONFIG = {
     instagramUrl: 'https://instagram.com/Sh1motoki',
     email: 'Ronisprakoso@gmail.com',
   },
+  payment: {
+    qrisImage: '/assets/aistudio/image_a9965552.png',
+    merchantName: 'RONI SYAKI PRAKOSO',
+    nmid: 'ID1026669163044',
+    provider: 'GoPay Merchant (QRIS / GPN)',
+    accepted: 'GoPay, BCA, Mandiri, BNI, BRI, dan bank/e-wallet berlogo QRIS',
+  },
   location: {
     street: 'Jalan Villa Mutiara Pluit',
     city: 'Tangerang Kota',
@@ -96,9 +103,9 @@ export const SITE_CONFIG = {
     },
     {
       step: '03',
-      title: 'Kirim ringkasan ke WhatsApp',
+      title: 'Bayar QRIS & konfirmasi WA',
       detail:
-        'Satu klik menghasilkan pesan terformat lengkap dengan daftar item dan total harga yang siap dikonfirmasi langsung oleh barista kami.',
+        'Pilih bayar via QRIS (scan/unduh langsung dari keranjang) atau bayar di kasir, lalu kirim ringkasan pesanan terformat ke WhatsApp barista kami.',
     },
   ],
   promos: [

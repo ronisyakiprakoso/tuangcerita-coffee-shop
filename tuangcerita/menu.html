@@ -94,8 +94,37 @@
                   ></textarea>
                 </div>
 
+                <div class="form-field">
+                  <span class="form-field__label">Metode pembayaran</span>
+                  <div class="pay-switch" role="group" aria-label="Pilih metode pembayaran">
+                    <button
+                      type="button"
+                      class="pay-switch__btn"
+                      data-pay-method="qris"
+                      aria-pressed="true"
+                    >
+                      QRIS
+                    </button>
+                    <button
+                      type="button"
+                      class="pay-switch__btn"
+                      data-pay-method="kasir"
+                      aria-pressed="false"
+                    >
+                      Bayar di Kasir
+                    </button>
+                  </div>
+                </div>
+
                 <div class="form-feedback" id="cart-feedback" hidden role="alert"></div>
 
+                <button
+                  type="button"
+                  class="btn btn--primary btn--block"
+                  id="cart-open-qris"
+                >
+                  Bayar via QRIS
+                </button>
                 <button
                   type="button"
                   class="btn btn--subtle btn--block"
@@ -118,6 +147,70 @@
         </div>
       </section>
     </main>
+
+    <!-- Modal Pembayaran QRIS -->
+    <div
+      class="lightbox"
+      id="qris-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pembayaran QRIS TuangCerita"
+      hidden
+    >
+      <div class="qris-modal__dialog">
+        <div class="qris-modal__head">
+          <div>
+            <h3 id="qris-title">Pembayaran QRIS</h3>
+            <p class="card__meta" id="qris-provider">GoPay Merchant (QRIS / GPN)</p>
+          </div>
+          <button type="button" class="icon-btn" id="qris-close" aria-label="Tutup jendela QRIS">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="qris-modal__body">
+          <div class="qris-modal__meta" id="qris-total-box" hidden>
+            <div class="qris-modal__row">
+              <span class="text-muted">Total pembayaran</span>
+              <strong class="tabular" id="qris-total-amount">Rp0</strong>
+            </div>
+          </div>
+          <div class="qris-modal__frame">
+            <img
+              id="qris-image"
+              src="assets/img/qris-tuangcerita.png"
+              alt="Kode QRIS GoPay Merchant atas nama RONI SYAKI PRAKOSO NMID ID1026669163044"
+            />
+          </div>
+          <div class="qris-modal__meta">
+            <div class="qris-modal__row">
+              <span class="text-muted">Nama merchant</span>
+              <strong id="qris-merchant">RONI SYAKI PRAKOSO</strong>
+            </div>
+            <div class="qris-modal__row">
+              <span class="text-muted">NMID</span>
+              <strong class="tabular" id="qris-nmid">ID1026669163044</strong>
+            </div>
+          </div>
+          <ol class="qris-modal__steps">
+            <li>Pindai atau unduh gambar QRIS lalu unggah di aplikasi m-banking/e-wallet Anda.</li>
+            <li>Masukkan nominal tepat sesuai total pesanan dan pastikan nama penerima sesuai.</li>
+            <li>Lampirkan tangkapan layar bukti bayar saat mengirim pesan ke WhatsApp kami.</li>
+          </ol>
+          <button type="button" class="btn btn--primary btn--block" id="qris-confirm-wa">
+            Kirim pesanan &amp; konfirmasi WA
+          </button>
+          <a
+            class="btn btn--secondary btn--sm btn--block"
+            href="assets/img/qris-tuangcerita.png"
+            download="qris-tuangcerita.png"
+          >
+            Unduh gambar QRIS
+          </a>
+        </div>
+      </div>
+    </div>
 
     <footer data-component="footer"></footer>
 

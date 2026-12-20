@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Copy, ExternalLink, Search, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Copy, Download, ExternalLink, QrCode, Search, Trash2, X } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   formatRupiah,
@@ -8,6 +8,8 @@ import {
   type MenuCategory,
   SITE_CONFIG,
 } from '../data/siteData';
+
+type PaymentMethod = 'qris' | 'kasir';
 
 interface MenuPageProps {
   cart: Record<string, number>;
@@ -32,7 +34,23 @@ export function MenuPage({
 }: MenuPageProps) {
   const [category, setCategory] = useState<MenuCategory>('Semua');
   const [query, setQuery] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qris');
+  const [qrisOpen, setQrisOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedNominal, setCopiedNominal] = useState(false);
+
+  useEffect(() => {
+    if (!qrisOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setQrisOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [qrisOpen]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -81,10 +99,17 @@ export function MenuPage({
       lines.push(`${i + 1}. ${row.item.name} x${row.qty} — ${formatRupiah(row.subtotal)}`);
     });
     lines.push('', `Total: ${formatRupiah(totalPrice)}`);
+    if (paymentMethod === 'qris') {
+      lines.push(
+        `Pembayaran: QRIS a.n. ${SITE_CONFIG.payment.merchantName} (bukti transfer akan dilampirkan)`,
+      );
+    } else {
+      lines.push('Pembayaran: Bayar di kasir (tunai / QRIS / debit)');
+    }
     if (customerName.trim()) lines.push(`Nama: ${customerName.trim()}`);
     if (customerNote.trim()) lines.push(`Catatan: ${customerNote.trim()}`);
     return lines.join('\n');
-  }, [cartRows, customerName, customerNote, totalPrice]);
+  }, [cartRows, customerName, customerNote, paymentMethod, totalPrice]);
 
   const handleCopy = async () => {
     if (!waMessage) return;
@@ -95,6 +120,17 @@ export function MenuPage({
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       onToast('Tidak dapat menyalin otomatis.');
+    }
+  };
+
+  const handleCopyNominal = async () => {
+    try {
+      await navigator.clipboard.writeText(String(totalPrice));
+      setCopiedNominal(true);
+      onToast(`Nominal ${formatRupiah(totalPrice)} disalin.`);
+      window.setTimeout(() => setCopiedNominal(false), 1800);
+    } catch {
+      onToast('Tidak dapat menyalin nominal otomatis.');
     }
   };
 
@@ -109,7 +145,7 @@ export function MenuPage({
             Pilih minuman dan teman kerja Anda.
           </h1>
           <p className="text-base sm:text-lg mt-4 max-w-2xl" style={{ color: 'var(--tc-muted)' }}>
-            24 menu dibuat segar saat dikonfirmasi. Tambahkan ke keranjang di sisi kanan, lalu kirim daftar terformat langsung ke WhatsApp kami.
+            24 menu dibuat segar saat dikonfirmasi. Tambahkan ke keranjang, pilih pembayaran QRIS atau di kasir, lalu kirim konfirmasi ke WhatsApp kami.
           </p>
         </div>
       </section>
@@ -256,7 +292,7 @@ export function MenuPage({
                   Keranjang masih kosong. Pilih menu di papan sebelah kiri untuk mulai memesan.
                 </p>
               ) : (
-                <div className="my-4 divide-y" style={{ borderColor: 'var(--tc-border)' }}>
+                <div className="my-4">
                   {cartRows.map((row) => (
                     <div
                       key={row.item.id}
@@ -342,7 +378,7 @@ export function MenuPage({
                     value={customerNote}
                     onChange={(e) => onCustomerNoteChange(e.target.value)}
                     placeholder="Contoh: kurang gula, es sedikit, meja sudut"
-                    rows={3}
+                    rows={2}
                     className="w-full p-3 rounded-sm border text-sm resize-y"
                     style={{
                       backgroundColor: 'var(--tc-bg)',
@@ -352,21 +388,85 @@ export function MenuPage({
                   />
                 </div>
 
+                {/* Pilihan metode pembayaran */}
+                <div>
+                  <span className="block text-sm font-semibold mb-1.5">Metode pembayaran</span>
+                  <div
+                    className="grid grid-cols-2 gap-1 p-1 border rounded-sm"
+                    style={{ borderColor: 'var(--tc-border)', backgroundColor: 'var(--tc-bg)' }}
+                    role="group"
+                    aria-label="Pilih metode pembayaran"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('qris')}
+                      aria-pressed={paymentMethod === 'qris'}
+                      className="h-9 text-xs font-semibold rounded-sm cursor-pointer transition-colors"
+                      style={{
+                        backgroundColor:
+                          paymentMethod === 'qris' ? 'var(--tc-text)' : 'transparent',
+                        color: paymentMethod === 'qris' ? 'var(--tc-bg)' : 'var(--tc-muted)',
+                      }}
+                    >
+                      QRIS
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('kasir')}
+                      aria-pressed={paymentMethod === 'kasir'}
+                      className="h-9 text-xs font-semibold rounded-sm cursor-pointer transition-colors"
+                      style={{
+                        backgroundColor:
+                          paymentMethod === 'kasir' ? 'var(--tc-text)' : 'transparent',
+                        color: paymentMethod === 'kasir' ? 'var(--tc-bg)' : 'var(--tc-muted)',
+                      }}
+                    >
+                      Bayar di Kasir
+                    </button>
+                  </div>
+                </div>
+
                 {cartRows.length > 0 ? (
                   <div className="space-y-2">
+                    {paymentMethod === 'qris' && (
+                      <button
+                        type="button"
+                        onClick={() => setQrisOpen(true)}
+                        className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold cursor-pointer"
+                        style={{
+                          backgroundColor: 'var(--tc-accent)',
+                          color: 'var(--tc-accent-contrast)',
+                        }}
+                      >
+                        <QrCode className="w-4 h-4" />
+                        <span>Bayar via QRIS</span>
+                      </button>
+                    )}
+
                     <a
                       href={buildWhatsAppUrl(waMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold"
-                      style={{
-                        backgroundColor: 'var(--tc-accent)',
-                        color: 'var(--tc-accent-contrast)',
-                      }}
+                      className={`w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold ${
+                        paymentMethod === 'kasir' ? '' : 'border'
+                      }`}
+                      style={
+                        paymentMethod === 'kasir'
+                          ? {
+                              backgroundColor: 'var(--tc-accent)',
+                              color: 'var(--tc-accent-contrast)',
+                            }
+                          : {
+                              backgroundColor: 'var(--tc-bg)',
+                              borderColor: 'var(--tc-text)',
+                              color: 'var(--tc-text)',
+                            }
+                      }
                     >
                       <span>Kirim pesanan via WhatsApp</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
+
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -389,15 +489,26 @@ export function MenuPage({
                     </div>
                   </div>
                 ) : (
-                  <div
-                    className="w-full h-11 inline-flex items-center justify-center rounded-sm border text-sm font-semibold"
-                    style={{
-                      borderColor: 'var(--tc-border)',
-                      color: 'var(--tc-muted)',
-                      backgroundColor: 'var(--tc-bg)',
-                    }}
-                  >
-                    Pilih menu terlebih dahulu
+                  <div className="space-y-2">
+                    <div
+                      className="w-full h-11 inline-flex items-center justify-center rounded-sm border text-sm font-semibold"
+                      style={{
+                        borderColor: 'var(--tc-border)',
+                        color: 'var(--tc-muted)',
+                        backgroundColor: 'var(--tc-bg)',
+                      }}
+                    >
+                      Pilih menu terlebih dahulu
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setQrisOpen(true)}
+                      className="w-full h-9 inline-flex items-center justify-center gap-1.5 rounded-sm border text-xs font-semibold cursor-pointer"
+                      style={{ borderColor: 'var(--tc-border)', color: 'var(--tc-text)' }}
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>Lihat kode QRIS toko</span>
+                    </button>
                   </div>
                 )}
               </div>
@@ -405,6 +516,146 @@ export function MenuPage({
           </div>
         </div>
       </section>
+
+      {/* Modal Pembayaran QRIS */}
+      {qrisOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ backgroundColor: 'var(--tc-overlay)' }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pembayaran QRIS TuangCerita"
+          onClick={() => setQrisOpen(false)}
+        >
+          <div
+            className="w-full max-w-md max-h-[92vh] overflow-y-auto border rounded-sm"
+            style={{ backgroundColor: 'var(--tc-bg)', borderColor: 'var(--tc-border)' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className="px-5 py-4 border-b flex items-center justify-between gap-4"
+              style={{ borderColor: 'var(--tc-border)' }}
+            >
+              <div>
+                <h2 className="text-2xl font-bold leading-none">Pembayaran QRIS</h2>
+                <p className="text-xs mt-1" style={{ color: 'var(--tc-muted)' }}>
+                  {SITE_CONFIG.payment.provider}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup jendela QRIS"
+                onClick={() => setQrisOpen(false)}
+                className="w-9 h-9 inline-flex items-center justify-center rounded-sm border cursor-pointer"
+                style={{ borderColor: 'var(--tc-border)', color: 'var(--tc-text)' }}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4">
+              {totalPrice > 0 && (
+                <div
+                  className="p-3.5 border rounded-sm flex items-center justify-between gap-3"
+                  style={{ backgroundColor: 'var(--tc-surface)', borderColor: 'var(--tc-border)' }}
+                >
+                  <div>
+                    <div className="text-xs" style={{ color: 'var(--tc-muted)' }}>
+                      Total pembayaran
+                    </div>
+                    <div
+                      className="text-2xl font-bold tabular-nums leading-tight"
+                      style={{ fontFamily: 'var(--font-display)' }}
+                    >
+                      {formatRupiah(totalPrice)}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyNominal}
+                    className="h-9 px-3 inline-flex items-center gap-1.5 rounded-sm border text-xs font-semibold cursor-pointer whitespace-nowrap"
+                    style={{ borderColor: 'var(--tc-border)', backgroundColor: 'var(--tc-bg)' }}
+                  >
+                    {copiedNominal ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                    <span>{copiedNominal ? 'Disalin' : 'Salin nominal'}</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Bingkai putih bersih agar kode QRIS selalu mudah dipindai di mode gelap maupun terang */}
+              <div className="bg-white p-3 rounded-sm border border-[#d4d4d0] flex justify-center">
+                <img
+                  src={SITE_CONFIG.payment.qrisImage}
+                  alt={`Kode QRIS GoPay Merchant atas nama ${SITE_CONFIG.payment.merchantName} NMID ${SITE_CONFIG.payment.nmid}`}
+                  className="w-full max-w-[300px] h-auto rounded-xs"
+                />
+              </div>
+
+              <div
+                className="text-xs space-y-1 p-3 border rounded-sm"
+                style={{ backgroundColor: 'var(--tc-surface)', borderColor: 'var(--tc-border)' }}
+              >
+                <div className="flex justify-between gap-2">
+                  <span style={{ color: 'var(--tc-muted)' }}>Nama merchant</span>
+                  <span className="font-semibold">{SITE_CONFIG.payment.merchantName}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span style={{ color: 'var(--tc-muted)' }}>NMID</span>
+                  <span className="font-semibold tabular-nums">{SITE_CONFIG.payment.nmid}</span>
+                </div>
+              </div>
+
+              <ol
+                className="text-xs space-y-1.5 leading-relaxed list-decimal list-inside"
+                style={{ color: 'var(--tc-muted)' }}
+              >
+                <li>Pindai atau unduh gambar QRIS lalu unggah di aplikasi m-banking/e-wallet Anda.</li>
+                <li>
+                  Masukkan nominal tepat{' '}
+                  {totalPrice > 0 ? (
+                    <strong style={{ color: 'var(--tc-text)' }}>{formatRupiah(totalPrice)}</strong>
+                  ) : (
+                    'sesuai total pesanan'
+                  )}{' '}
+                  dan pastikan nama penerima <strong style={{ color: 'var(--tc-text)' }}>{SITE_CONFIG.payment.merchantName}</strong>.
+                </li>
+                <li>Lampirkan tangkapan layar bukti bayar saat mengirim pesan ke WhatsApp kami.</li>
+              </ol>
+
+              <div className="flex flex-col gap-2 pt-1">
+                {cartRows.length > 0 && (
+                  <a
+                    href={buildWhatsAppUrl(waMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold"
+                    style={{
+                      backgroundColor: 'var(--tc-accent)',
+                      color: 'var(--tc-accent-contrast)',
+                    }}
+                  >
+                    <span>Kirim pesanan &amp; konfirmasi WA</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+                <a
+                  href={SITE_CONFIG.payment.qrisImage}
+                  download="qris-tuangcerita.png"
+                  className="w-full h-10 inline-flex items-center justify-center gap-2 rounded-sm border text-xs font-semibold"
+                  style={{ borderColor: 'var(--tc-text)', color: 'var(--tc-text)' }}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Unduh gambar QRIS</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

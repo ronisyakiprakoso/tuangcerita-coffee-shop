@@ -18,6 +18,7 @@
 
   let activeCategory = "Semua";
   let searchQuery = "";
+  let paymentMethod = "qris";
   let cart = loadCart();
   let customerMeta = loadMeta();
 
@@ -226,6 +227,15 @@
 
     lines.push("");
     lines.push("Total: " + utils.formatRupiah(summary.totalPrice));
+    if (paymentMethod === "qris" && window.TCConfig.payment) {
+      lines.push(
+        "Pembayaran: QRIS a.n. " +
+          window.TCConfig.payment.merchantName +
+          " (bukti transfer akan dilampirkan)"
+      );
+    } else {
+      lines.push("Pembayaran: Bayar di kasir (tunai / QRIS / debit)");
+    }
     if (customerMeta.name.trim()) {
       lines.push("Nama: " + customerMeta.name.trim());
     }
@@ -308,8 +318,8 @@
 
     if (sendBtn) {
       sendBtn.setAttribute("aria-disabled", "false");
-      sendBtn.classList.remove("btn--subtle");
-      sendBtn.classList.add("btn--primary");
+      sendBtn.classList.toggle("btn--primary", paymentMethod === "kasir");
+      sendBtn.classList.toggle("btn--subtle", paymentMethod !== "kasir");
     }
   }
 
@@ -333,8 +343,64 @@
     const nameInput = document.getElementById("cart-name");
     const noteInput = document.getElementById("cart-note");
     const sendBtn = document.getElementById("cart-send-wa");
+    const qrisBtn = document.getElementById("cart-open-qris");
+    const qrisModal = document.getElementById("qris-modal");
+    const qrisClose = document.getElementById("qris-close");
+    const qrisConfirmWa = document.getElementById("qris-confirm-wa");
+    const qrisTotalBox = document.getElementById("qris-total-box");
+    const qrisTotalAmount = document.getElementById("qris-total-amount");
     const clearBtn = document.getElementById("cart-clear");
     const feedbackEl = document.getElementById("cart-feedback");
+
+    function updatePayButtons() {
+      document.querySelectorAll("[data-pay-method]").forEach(function (btn) {
+        const isSelected = btn.getAttribute("data-pay-method") === paymentMethod;
+        btn.setAttribute("aria-pressed", String(isSelected));
+      });
+      if (qrisBtn) {
+        qrisBtn.hidden = paymentMethod !== "qris";
+      }
+      if (sendBtn) {
+        sendBtn.classList.toggle("btn--primary", paymentMethod === "kasir");
+        sendBtn.classList.toggle("btn--subtle", paymentMethod !== "kasir");
+      }
+    }
+
+    function openQrisModal() {
+      if (!qrisModal) return;
+      const summary = calculateCart();
+      if (qrisTotalBox && qrisTotalAmount) {
+        qrisTotalBox.hidden = summary.totalPrice <= 0;
+        qrisTotalAmount.textContent = utils.formatRupiah(summary.totalPrice);
+      }
+      if (qrisConfirmWa) {
+        qrisConfirmWa.hidden = summary.rows.length === 0;
+      }
+      qrisModal.hidden = false;
+      document.body.classList.add("lock-scroll");
+      if (qrisClose) qrisClose.focus();
+    }
+
+    function closeQrisModal() {
+      if (!qrisModal) return;
+      qrisModal.hidden = true;
+      document.body.classList.remove("lock-scroll");
+    }
+
+    function submitOrderToWhatsApp() {
+      const summary = calculateCart();
+      if (!summary.rows.length) {
+        if (feedbackEl) {
+          feedbackEl.hidden = false;
+          feedbackEl.className = "form-feedback form-feedback--error";
+          feedbackEl.textContent = "Pilih minimal satu item menu terlebih dahulu.";
+        }
+        return;
+      }
+      if (feedbackEl) feedbackEl.hidden = true;
+      const url = utils.buildWhatsAppUrl(buildWhatsAppOrderMessage(summary));
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
 
     if (nameInput) nameInput.value = customerMeta.name;
     if (noteInput) noteInput.value = customerMeta.note;
@@ -342,6 +408,27 @@
     renderTabs();
     renderMenuBoard();
     renderCart();
+    updatePayButtons();
+
+    document.addEventListener("click", function (event) {
+      const payBtn = event.target.closest("[data-pay-method]");
+      if (payBtn) {
+        paymentMethod = payBtn.getAttribute("data-pay-method") || "qris";
+        updatePayButtons();
+      }
+    });
+
+    if (qrisBtn) qrisBtn.addEventListener("click", openQrisModal);
+    if (qrisClose) qrisClose.addEventListener("click", closeQrisModal);
+    if (qrisConfirmWa) qrisConfirmWa.addEventListener("click", submitOrderToWhatsApp);
+    if (qrisModal) {
+      qrisModal.addEventListener("click", function (event) {
+        if (event.target === qrisModal) closeQrisModal();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !qrisModal.hidden) closeQrisModal();
+      });
+    }
 
     if (tabsEl) {
       tabsEl.addEventListener("click", function (event) {
