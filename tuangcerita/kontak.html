@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak &amp; FAQ – TuangCerita Tangerang Kota</title>
+    <meta
+      name="description"
+      content="Alamat TuangCerita di Jalan Villa Mutiara Pluit Tangerang Kota, jam buka 24 jam, tanya jawab (FAQ) WiFi, colokan, parkir, halal, dan formulir WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Kontak &amp; FAQ – TuangCerita Tangerang Kota" />
+    <meta
+      property="og:description"
+      content="Temukan lokasi, FAQ lengkap, formulir pesan WhatsApp, dan info newsletter TuangCerita."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="kontak">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Kontak &amp; Bantuan</p>
+          <h1>Mampir kapan saja atau kirim pesan.</h1>
+          <p class="page-hero__lead">
+            Kami buka setiap hari selama 24 jam di Jalan Villa Mutiara Pluit, Tangerang Kota. Hubungi kami lewat WhatsApp, Instagram, atau email.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="split-2">
+            <div class="info-panel">
+              <h3>Informasi kafe</h3>
+              <ul class="info-list">
+                <li>
+                  <div class="info-list__label">Alamat</div>
+                  <div>Jalan Villa Mutiara Pluit, Tangerang Kota, Banten</div>
+                </li>
+                <li>
+                  <div class="info-list__label">Jam operasional</div>
+                  <div>Setiap hari, 24 jam (Senin–Minggu)</div>
+                </li>
+                <li>
+                  <div class="info-list__label">WhatsApp</div>
+                  <div>
+                    <a
+                      class="text-link tabular"
+                      href="https://wa.me/6289681936591"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      0896-8193-6591
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <div class="info-list__label">Instagram</div>
+                  <div>
+                    <a
+                      class="text-link"
+                      href="https://instagram.com/Sh1motoki"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      @Sh1motoki
+                    </a>
+                  </div>
+                </li>
+                <li>
+                  <div class="info-list__label">Email</div>
+                  <div>
+                    <a class="text-link" href="mailto:Ronisprakoso@gmail.com">
+                      Ronisprakoso@gmail.com
+                    </a>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="map-placeholder">
+                <p class="text-muted">
+                  Area peta lokasi (dapat diganti gambar peta statis atau sematan resmi pemilik).
+                </p>
+                <a
+                  class="btn btn--secondary btn--sm"
+                  id="maps-btn"
+                  href="https://www.google.com/maps/search/?api=1&query=Jalan+Villa+Mutiara+Pluit+Tangerang+Kota+Banten"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Buka di Google Maps
+                </a>
+              </div>
+            </div>
+
+            <form class="info-panel form-stack" id="contact-form" novalidate>
+              <h3>Kirim pesan via WhatsApp</h3>
+
+              <div class="form-field">
+                <label class="form-field__label" for="contact-name">Nama</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  class="input"
+                  placeholder="Nama Anda"
+                  required
+                />
+                <span class="form-field__error" id="contact-name-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="contact-topic">Topik</label>
+                <select id="contact-topic" class="select">
+                  <option value="Pertanyaan umum">Pertanyaan umum</option>
+                  <option value="Kerja sama & acara">Kerja sama &amp; acara</option>
+                  <option value="Pesanan rombongan">Pesanan rombongan</option>
+                  <option value="Saran & masukan">Saran &amp; masukan</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="contact-message">Pesan</label>
+                <textarea
+                  id="contact-message"
+                  class="textarea"
+                  placeholder="Tuliskan pertanyaan atau kebutuhan Anda..."
+                  required
+                ></textarea>
+                <span class="form-field__error" id="contact-message-error" role="alert"></span>
+              </div>
+
+              <div class="form-feedback" id="contact-feedback" hidden role="status"></div>
+
+              <button type="submit" class="btn btn--primary btn--block">
+                Lanjutkan ke WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Pertanyaan yang sering ditanyakan</h2>
+              <p class="section-header__desc">
+                Informasi singkat mengenai WiFi, colokan, parkir, halal, pembayaran, dan sesi malam.
+              </p>
+            </div>
+          </div>
+          <div class="accordion" data-accordion id="faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section">
+        <div class="container">
+          <h2>Kabar jadwal acara &amp; batch kopi baru</h2>
+          <p class="section-header__desc" style="margin-bottom: 1.5rem;">
+            Satu email ringkas per bulan berisi jadwal Co-Working Night, workshop, dan rilis biji kopi lokal baru.
+          </p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-form__row">
+              <label for="newsletter-email" class="sr-only">Alamat email</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                class="input"
+                placeholder="nama@email.com"
+                required
+              />
+              <button type="submit" class="btn btn--primary">Daftar</button>
+            </div>
+            <span class="form-field__error" id="newsletter-email-error" role="alert"></span>
+            <div class="form-feedback" id="newsletter-feedback" hidden role="status"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/forms.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var faq = window.TCConfig.faq || [];
+        var ui = window.TCUI;
+        var list = document.getElementById("faq-list");
+        if (!list) return;
+
+        list.innerHTML = faq
+          .map(function (item, idx) {
+            var panelId = "faq-panel-" + idx;
+            return (
+              '<div class="accordion__item">' +
+              "<h3>" +
+              '<button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="' +
+              panelId +
+              '">' +
+              "<span>" + ui.escapeHtml(item.question) + "</span>" +
+              '<span class="accordion__icon" aria-hidden="true"></span>' +
+              "</button>" +
+              "</h3>" +
+              '<div class="accordion__panel" id="' + panelId + '" hidden>' +
+              "<p>" + ui.escapeHtml(item.answer) + "</p>" +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        ui.initAccordions();
+      });
+    </script>
+  </body>
+</html>

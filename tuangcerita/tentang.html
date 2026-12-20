@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tentang Kami – TuangCerita Tangerang Kota</title>
+    <meta
+      name="description"
+      content="Cerita berdirinya TuangCerita, nilai ruang kerja tenang, profil tim barista, serta asal biji kopi lokal Gayo, Toraja, dan Flores Bajawa."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Tentang Kami – TuangCerita Tangerang Kota" />
+    <meta
+      property="og:description"
+      content="Kenali cerita, tim barista, dan biji kopi Nusantara di balik TuangCerita."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="tentang">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Berdiri sejak 2023 · Tangerang Kota</p>
+          <h1>Cerita di balik meja beton dan lampu hangat.</h1>
+          <p class="page-hero__lead">
+            Kami merancang TuangCerita sebagai ruang ketiga yang jujur: nyaman untuk kerja fokus, hangat untuk ngobrol santai, dan terbuka sepanjang waktu.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="story-split">
+            <div class="media-frame">
+              <img
+                src="assets/img/manual-brew.jpg"
+                alt="Teko leher angsa menuang air panas ke dripper V60 di meja beton"
+              />
+            </div>
+            <div class="story-split__body" id="about-story"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <h2>Nilai yang kami jaga</h2>
+          </div>
+          <div class="grid-3" id="about-values"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Tim di balik bar</h2>
+              <p class="section-header__desc">
+                Orang-orang yang memastikan ekstraksi konsisten, meja tetap bersih, dan sesi malam terasa aman.
+              </p>
+            </div>
+          </div>
+          <div class="grid-3" id="about-team"></div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Asal biji kopi &amp; cara seduh</h2>
+              <p class="section-header__desc">
+                Kami memprioritaskan sangrai lokal mingguan agar kesegaran rasa tetap terjaga di setiap cangkir.
+              </p>
+            </div>
+          </div>
+          <div class="grid-3" id="about-beans"></div>
+          <div style="margin-top: 2rem;" class="grid-3" id="about-brew"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var about = window.TCConfig.about;
+        var ui = window.TCUI;
+
+        var storyEl = document.getElementById("about-story");
+        if (storyEl) {
+          storyEl.innerHTML = about.storyParagraphs
+            .map(function (p) {
+              return "<p>" + ui.escapeHtml(p) + "</p>";
+            })
+            .join("");
+        }
+
+        var valuesEl = document.getElementById("about-values");
+        if (valuesEl) {
+          valuesEl.innerHTML = about.values
+            .map(function (v) {
+              return (
+                '<article class="card">' +
+                '<h3 class="card__title">' + ui.escapeHtml(v.title) + "</h3>" +
+                '<p class="card__text">' + ui.escapeHtml(v.detail) + "</p>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        var teamEl = document.getElementById("about-team");
+        if (teamEl) {
+          teamEl.innerHTML = about.team
+            .map(function (m) {
+              return (
+                '<article class="card">' +
+                '<div class="card__meta">' + ui.escapeHtml(m.role) + "</div>" +
+                '<h3 class="card__title">' + ui.escapeHtml(m.name) + "</h3>" +
+                '<p class="card__text">' + ui.escapeHtml(m.bio) + "</p>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        var beansEl = document.getElementById("about-beans");
+        if (beansEl) {
+          beansEl.innerHTML = about.beans
+            .map(function (b) {
+              return (
+                '<article class="card">' +
+                '<div class="card__meta">' + ui.escapeHtml(b.process) + " · " + ui.escapeHtml(b.brew) + "</div>" +
+                '<h3 class="card__title">' + ui.escapeHtml(b.origin) + "</h3>" +
+                '<p class="card__text">Catatan rasa: ' + ui.escapeHtml(b.notes) + "</p>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        var brewEl = document.getElementById("about-brew");
+        if (brewEl) {
+          brewEl.innerHTML = about.brewingMethods
+            .map(function (m) {
+              return (
+                '<article class="card">' +
+                '<h4 class="card__title">' + ui.escapeHtml(m.name) + "</h4>" +
+                '<p class="card__text">' + ui.escapeHtml(m.detail) + "</p>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+      });
+    </script>
+  </body>
+</html>

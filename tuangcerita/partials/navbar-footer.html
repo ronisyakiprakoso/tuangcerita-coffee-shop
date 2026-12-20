@@ -1,0 +1,78 @@
+<!--
+  TuangCerita — partials/navbar-footer.html
+  Markup referensi untuk navbar dan footer yang identik di setiap halaman.
+  Pada setiap file HTML (index.html, menu.html, dst.), cukup pasang dua
+  elemen penanda berikut — js/ui.js akan merender isi identik sekaligus
+  menandai halaman aktif secara otomatis berdasarkan atribut data-page.
+-->
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referensi Navbar &amp; Footer — TuangCerita</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+
+  <!-- Ganti nilai data-page sesuai halaman: index | menu | tentang | galeri | acara | reservasi | kontak -->
+  <body data-page="index">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <!-- NAVBAR IDENTIK (diisi otomatis oleh js/ui.js dari js/config.js) -->
+    <header data-component="navbar">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html" aria-label="Beranda TuangCerita">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect width="32" height="32" rx="4" fill="#1B1E21" />
+            <path d="M8 10h13v9a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5v-9z" fill="none" stroke="#EAEBE6" stroke-width="2" stroke-linejoin="round" />
+            <path d="M21 12h2.5a2.5 2.5 0 0 1 0 5H21" fill="none" stroke="#EAEBE6" stroke-width="2" stroke-linecap="round" />
+            <path d="M12.5 5.5v3M16.5 4.5v4" stroke="#D99A26" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>TuangCerita</span>
+        </a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <a class="site-nav__link" href="index.html" aria-current="page">Beranda</a>
+          <a class="site-nav__link" href="menu.html">Menu</a>
+          <a class="site-nav__link" href="tentang.html">Tentang</a>
+          <a class="site-nav__link" href="galeri.html">Galeri</a>
+          <a class="site-nav__link" href="acara.html">Acara</a>
+          <a class="site-nav__link" href="kontak.html">Kontak</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm header-actions__cta" href="reservasi.html">Reservasi</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="konten-utama" class="section section--flush-top">
+      <div class="container">
+        <h1>Templat Navbar &amp; Footer</h1>
+        <p class="section-header__desc">
+          Gunakan atribut <code>data-component="navbar"</code> dan
+          <code>data-component="footer"</code> pada setiap halaman agar navigasi,
+          pengalih tema, dan tautan footer selalu identik.
+        </p>
+      </div>
+    </main>
+
+    <!-- FOOTER IDENTIK (diisi otomatis oleh js/ui.js dari js/config.js) -->
+    <footer data-component="footer">
+      <div class="container site-footer__bottom">
+        <span>© 2026 TuangCerita. Seluruh hak cipta dilindungi.</span>
+        <span>Jalan Villa Mutiara Pluit · Tangerang Kota</span>
+      </div>
+    </footer>
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+  </body>
+</html>

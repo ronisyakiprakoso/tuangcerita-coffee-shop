@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri Ruang &amp; Menu – TuangCerita</title>
+    <meta
+      name="description"
+      content="Lihat suasana meja kerja industrial, bar beton, seduh manual V60, dan menu andalan TuangCerita di Tangerang Kota."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Galeri Ruang &amp; Menu – TuangCerita" />
+    <meta
+      property="og:description"
+      content="Dokumentasi suasana siang dan malam di TuangCerita, Jalan Villa Mutiara Pluit."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="galeri">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Galeri · 6 sudut &amp; sajian</p>
+          <h1>Suasana meja kerja, bar beton, dan kopi lokal.</h1>
+          <p class="page-hero__lead">
+            Klik foto untuk melihat lebih besar. Gunakan tombol panah kiri/kanan pada keyboard untuk berpindah dan tombol Esc untuk menutup.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox Aksesibel -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau foto galeri"
+      hidden
+    >
+      <div class="lightbox__dialog">
+        <div class="lightbox__media" data-lightbox-media></div>
+        <div class="lightbox__bar">
+          <div>
+            <p class="lightbox__caption" data-lightbox-caption></p>
+            <p class="lightbox__counter tabular" data-lightbox-counter></p>
+          </div>
+          <div class="lightbox__actions">
+            <button type="button" class="btn btn--subtle btn--sm" data-lightbox-prev>
+              Sebelumnya
+            </button>
+            <button type="button" class="btn btn--subtle btn--sm" data-lightbox-next>
+              Berikutnya
+            </button>
+            <button type="button" class="btn btn--primary btn--sm" data-lightbox-close>
+              Tutup (Esc)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var gallery = window.TCConfig.gallery || [];
+        var ui = window.TCUI;
+        var grid = document.getElementById("gallery-grid");
+        if (!grid) return;
+
+        grid.innerHTML = gallery
+          .map(function (item) {
+            return (
+              '<button type="button" class="gallery-card" data-lightbox-item data-title="' +
+              ui.escapeHtml(item.title) +
+              '" data-caption="' +
+              ui.escapeHtml(item.caption) +
+              '">' +
+              '<div class="gallery-card__media">' +
+              '<img data-lightbox-source src="' +
+              ui.escapeHtml(item.photoSrc) +
+              '" alt="' +
+              ui.escapeHtml(item.alt) +
+              '" loading="lazy" />' +
+              "</div>" +
+              '<div class="gallery-card__body">' +
+              '<div class="card__meta">' + ui.escapeHtml(item.category) + "</div>" +
+              "<h4>" + ui.escapeHtml(item.title) + "</h4>" +
+              '<p class="card__text">' + ui.escapeHtml(item.caption) + "</p>" +
+              "</div>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        ui.initLightbox();
+      });
+    </script>
+  </body>
+</html>

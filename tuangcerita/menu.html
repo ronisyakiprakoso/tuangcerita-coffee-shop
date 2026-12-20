@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu &amp; Pemesanan – TuangCerita Tangerang Kota</title>
+    <meta
+      name="description"
+      content="Jelajahi 24 menu Kopi, Non-kopi, Makanan, dan Camilan di TuangCerita. Pilih item, atur jumlah di keranjang, lalu kirim pesanan langsung via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Menu &amp; Pemesanan – TuangCerita Tangerang Kota" />
+    <meta
+      property="og:description"
+      content="Papan menu lengkap TuangCerita: Kopi lokal, Non-kopi, Makanan hangat, dan Camilan. Pesan cepat lewat WhatsApp."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="menu">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Papan Menu · Tersedia 24 jam</p>
+          <h1>Pilih minuman dan teman kerja Anda.</h1>
+          <p class="page-hero__lead">
+            Seluruh pesanan dibuat segar saat dikonfirmasi. Tambahkan ke keranjang di sisi kanan, lalu kirim daftar terformat langsung ke WhatsApp kami.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="menu-toolbar">
+            <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Filter kategori menu"></div>
+            <div class="menu-search">
+              <label for="menu-search" class="sr-only">Cari menu</label>
+              <input
+                type="search"
+                id="menu-search"
+                class="input"
+                placeholder="Cari menu, misal V60 atau vegetarian..."
+              />
+            </div>
+          </div>
+
+          <div class="menu-layout">
+            <div class="menu-board" id="menu-board" aria-live="polite"></div>
+
+            <aside class="cart-panel" aria-label="Keranjang pesanan">
+              <div class="cart-panel__head">
+                <h3>Keranjang Pesanan</h3>
+                <span class="text-muted tabular" id="cart-count">0 item</span>
+              </div>
+
+              <div class="cart-list" id="cart-list"></div>
+
+              <div class="cart-total">
+                <span>Total sementara</span>
+                <span class="cart-total__amount tabular" id="cart-total">Rp0</span>
+              </div>
+
+              <div class="form-stack">
+                <div class="form-field">
+                  <label class="form-field__label" for="cart-name">Nama pemesan</label>
+                  <input
+                    type="text"
+                    id="cart-name"
+                    class="input"
+                    placeholder="Contoh: Bima"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-field__label" for="cart-note">Catatan pesanan</label>
+                  <textarea
+                    id="cart-note"
+                    class="textarea"
+                    placeholder="Contoh: kurang gula, es sedikit, meja pojok kanan"
+                  ></textarea>
+                </div>
+
+                <div class="form-feedback" id="cart-feedback" hidden role="alert"></div>
+
+                <button
+                  type="button"
+                  class="btn btn--subtle btn--block"
+                  id="cart-send-wa"
+                  aria-disabled="true"
+                >
+                  Kirim pesanan via WhatsApp
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--subtle btn--sm btn--block"
+                  id="cart-clear"
+                  hidden
+                >
+                  Kosongkan keranjang
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/menu-data.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/cart.js" defer></script>
+  </body>
+</html>

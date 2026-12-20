@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promo &amp; Acara – TuangCerita Tangerang Kota</title>
+    <meta
+      name="description"
+      content="Jadwal Co-Working Night, workshop latte art, malam akustik pelan, dan promo mingguan di TuangCerita, Tangerang Kota."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Promo &amp; Acara – TuangCerita Tangerang Kota" />
+    <meta
+      property="og:description"
+      content="Ikuti sesi kerja bareng, workshop seduh kopi, dan promo mingguan di TuangCerita."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="acara">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Agenda &amp; Penawaran</p>
+          <h1>Acara komunitas dan promo mingguan.</h1>
+          <p class="page-hero__lead">
+            Dari sesi kerja bareng tanpa gangguan hingga workshop latte art bersama head barista. Daftar langsung lewat WhatsApp untuk mengamankan kursi.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="section-header">
+            <h2>Jadwal acara rutin</h2>
+          </div>
+          <div class="event-list" id="events-list"></div>
+        </div>
+      </section>
+
+      <section class="section section--surface">
+        <div class="container">
+          <div class="section-header">
+            <h2>Promo mingguan yang sedang berjalan</h2>
+          </div>
+          <div class="grid-3" id="events-promos"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var cfg = window.TCConfig;
+        var ui = window.TCUI;
+        var utils = window.TCUtils;
+
+        var eventsEl = document.getElementById("events-list");
+        if (eventsEl) {
+          eventsEl.innerHTML = cfg.events
+            .map(function (ev) {
+              var msg =
+                "Halo " + cfg.brand.name + ", saya ingin mendaftar / bertanya tentang acara: " + ev.title;
+              return (
+                '<article class="event-row">' +
+                "<div>" +
+                '<div class="event-row__schedule">' + ui.escapeHtml(ev.schedule) + "</div>" +
+                '<div class="event-row__loc">' + ui.escapeHtml(ev.location) + "</div>" +
+                "</div>" +
+                "<div>" +
+                '<div class="card__meta">' + ui.escapeHtml(ev.type) + " · " + ui.escapeHtml(ev.fee) + "</div>" +
+                "<h3>" + ui.escapeHtml(ev.title) + "</h3>" +
+                '<p class="card__text" style="margin-top:0.5rem;">' + ui.escapeHtml(ev.description) + "</p>" +
+                "</div>" +
+                "<div>" +
+                '<a class="btn btn--secondary btn--sm" href="' +
+                ui.escapeHtml(utils.buildWhatsAppUrl(msg)) +
+                '" target="_blank" rel="noopener noreferrer">Daftar via WA</a>' +
+                "</div>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+
+        var promosEl = document.getElementById("events-promos");
+        if (promosEl) {
+          promosEl.innerHTML = cfg.promos
+            .map(function (p) {
+              return (
+                '<article class="card">' +
+                '<div class="card__meta">' + ui.escapeHtml(p.schedule) + "</div>" +
+                '<h3 class="card__title">' + ui.escapeHtml(p.title) + "</h3>" +
+                '<p class="card__text">' + ui.escapeHtml(p.summary) + "</p>" +
+                '<p class="card__text" style="margin-top:0.5rem;">' + ui.escapeHtml(p.note) + "</p>" +
+                '<div class="card__foot">' +
+                '<span class="stamp stamp--accent tabular">' + ui.escapeHtml(p.priceLabel) + "</span>" +
+                '<a class="text-link" href="menu.html">Lihat Menu</a>' +
+                "</div>" +
+                "</article>"
+              );
+            })
+            .join("");
+        }
+      });
+    </script>
+  </body>
+</html>

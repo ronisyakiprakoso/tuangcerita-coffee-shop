@@ -1,0 +1,6 @@
+{
+  "name": "TuangCerita",
+  "description": "Kafe tempat kerja 24 jam bergaya industrial hangat di Jalan Villa Mutiara Pluit, Tangerang Kota. Biji kopi lokal, colokan di setiap meja, dan WiFi cepat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

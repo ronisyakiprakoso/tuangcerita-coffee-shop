@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservasi Meja – TuangCerita Tangerang Kota</title>
+    <meta
+      name="description"
+      content="Reservasi meja kerja atau meja kelompok 24 jam di TuangCerita, Jalan Villa Mutiara Pluit, Tangerang Kota. Konfirmasi cepat via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TuangCerita" />
+    <meta property="og:title" content="Reservasi Meja – TuangCerita Tangerang Kota" />
+    <meta
+      property="og:description"
+      content="Pesan meja kerja atau ruang diskusi kelompok kapan saja (rentang 24 jam) di TuangCerita."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+
+  <body data-page="reservasi">
+    <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+    <header data-component="navbar"></header>
+
+    <main id="konten-utama">
+      <section class="page-hero">
+        <div class="container">
+          <p class="page-hero__meta">Reservasi 24 Jam</p>
+          <h1>Amankan meja kerja Anda lebih awal.</h1>
+          <p class="page-hero__lead">
+            Isi formulir singkat di bawah ini. Detail reservasi akan terformat otomatis dan terbuka di WhatsApp untuk konfirmasi langsung dengan tim bar kami.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <div class="split-2">
+            <aside class="info-panel">
+              <h3>Catatan sebelum reservasi</h3>
+              <ul class="info-list">
+                <li>
+                  <div class="info-list__label">Jam operasional</div>
+                  <div>Setiap hari, 24 jam (00.00–24.00 WIB)</div>
+                </li>
+                <li>
+                  <div class="info-list__label">Lokasi</div>
+                  <div>Jalan Villa Mutiara Pluit, Tangerang Kota, Banten</div>
+                </li>
+                <li>
+                  <div class="info-list__label">Kapasitas meja kelompok</div>
+                  <div>Meja panjang tersedia hingga 10 orang dengan stopkontak di sepanjang sisi meja.</div>
+                </li>
+                <li>
+                  <div class="info-list__label">Batas waktu tahan meja</div>
+                  <div>Meja ditahan hingga 20 menit setelah jam kedatangan yang disepakati.</div>
+                </li>
+              </ul>
+              <div class="media-frame">
+                <img
+                  src="assets/img/night-workspace.jpg"
+                  alt="Sudut meja kerja TuangCerita dengan lampu gantung hangat dan stopkontak"
+                />
+              </div>
+            </aside>
+
+            <form class="info-panel form-stack" id="reservation-form" novalidate>
+              <h3>Formulir reservasi meja</h3>
+
+              <div class="form-field">
+                <label class="form-field__label" for="res-name">Nama lengkap</label>
+                <input
+                  type="text"
+                  id="res-name"
+                  class="input"
+                  placeholder="Contoh: Nadia Putri"
+                  required
+                />
+                <span class="form-field__error" id="res-name-error" role="alert"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-field__label" for="res-date">Tanggal kedatangan</label>
+                  <input type="date" id="res-date" class="input tabular" required />
+                  <span class="form-field__error" id="res-date-error" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-field__label" for="res-time">Jam (format 24 jam)</label>
+                  <input type="time" id="res-time" class="input tabular" value="20:00" required />
+                  <span class="form-field__error" id="res-time-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="res-guests">Jumlah orang</label>
+                <input
+                  type="number"
+                  id="res-guests"
+                  class="input tabular"
+                  min="1"
+                  max="20"
+                  value="2"
+                  required
+                />
+                <span class="form-field__hint">Pilih 1 sampai 20 orang. Untuk acara privat, tulis di kolom catatan.</span>
+                <span class="form-field__error" id="res-guests-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-field__label" for="res-note">Catatan tambahan (opsional)</label>
+                <textarea
+                  id="res-note"
+                  class="textarea"
+                  placeholder="Contoh: butuh area tenang dekat colokan untuk rapat daring"
+                ></textarea>
+              </div>
+
+              <div class="form-feedback" id="res-feedback" hidden role="status"></div>
+
+              <button type="submit" class="btn btn--primary btn--block">
+                Kirim reservasi via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-component="footer"></footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/forms.js" defer></script>
+  </body>
+</html>
